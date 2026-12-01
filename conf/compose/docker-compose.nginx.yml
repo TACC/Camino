@@ -16,6 +16,7 @@ services:
       - 443:443
       # nginx stub_status for Zabbix; loopback-only unless NGINX_STATUS_BIND is set
       - ${NGINX_STATUS_BIND:-127.0.0.1}:8081:8081
+      - 127.0.0.1:8081:8081
     container_name: portal_nginx
     environment:
       - NGINX_SERVER_NAME=${NGINX_SERVER_NAME}
