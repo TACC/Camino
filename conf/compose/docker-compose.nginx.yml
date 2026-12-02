@@ -5,6 +5,7 @@ services:
     volumes:
       - ${CAMINO_HOME}/conf/nginx/nginx.conf:/etc/nginx/nginx.conf
       - ${CAMINO_HOME}/conf/nginx/templates/default.conf.template:/etc/nginx/templates/default.conf.template
+      - ${CAMINO_HOME}/conf/nginx/templates/status.server.conf.template:/etc/nginx/templates/status.server.conf.template
       - ${CAMINO_HOME}/conf/nginx/snippets/cep-headers.conf:/etc/nginx/snippets/cep-headers.conf:ro
       # Per-service CSP domains used by service.conf.template
       - ${CAMINO_HOME}/conf/nginx/templates/csp-map.http.conf:/etc/nginx/conf.d/csp-map.http.conf:ro
@@ -13,9 +14,13 @@ services:
     ports:
       - 80:80
       - 443:443
+      # nginx stub_status for Zabbix; loopback-only unless NGINX_STATUS_BIND is set
+      - ${NGINX_STATUS_BIND:-127.0.0.1}:8081:8081
+      - 127.0.0.1:8081:8081
     container_name: portal_nginx
     environment:
       - NGINX_SERVER_NAME=${NGINX_SERVER_NAME}
+      - ZABBIX_SERVER_IP=${ZABBIX_SERVER_IP:-127.0.0.1}
     logging:
       driver: syslog
       options:
