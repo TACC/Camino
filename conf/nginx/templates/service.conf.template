@@ -17,7 +17,7 @@ server {
     server_name ${NGINX_SERVER_NAME};
 
     if ($host != $server_name) {
-        rewrite ^(.*)$ https://$server_name$1;
+        return 301 https://$server_name$request_uri;
     }
 
     ssl_certificate     /etc/ssl/certs/portal.cer;
