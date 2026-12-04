@@ -1,4 +1,3 @@
-version: "3.8"
 services:
   websockets:
     image: ${PORTAL_IMAGE}:${PORTAL_TAG}
