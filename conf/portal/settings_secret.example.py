@@ -6,78 +6,78 @@ All secret values (eg. configurable per project) - usually stored in UT stache.
 # DJANGO SETTINGS COMMON
 ########################
 
-_SECRET_KEY = 'CHANGE ME !'
+_SECRET_KEY = "CHANGE ME !"
 
 ########################
 # DJANGO SETTINGS LOCAL
 ########################
 
 # Database.
-_DJANGO_DB_ENGINE = 'django.db.backends.postgresql'
-_DJANGO_DB_HOST = 'portal_postgres'
-_DJANGO_DB_PORT = '5432'
-_DJANGO_DB_NAME = 'dev'
-_DJANGO_DB_USER = 'dev'
-_DJANGO_DB_PASSWORD = 'dev'
+_DJANGO_DB_ENGINE = "django.db.backends.postgresql"
+_DJANGO_DB_HOST = "portal_postgres"
+_DJANGO_DB_PORT = "5432"
+_DJANGO_DB_NAME = "dev"
+_DJANGO_DB_USER = "dev"
+_DJANGO_DB_PASSWORD = "dev"
 
 # TAS Authentication.
-_TAS_URL = 'https://tas-dev.tacc.utexas.edu/api'
-_TAS_CLIENT_KEY = 'key'
-_TAS_CLIENT_SECRET = 'secret'
+_TAS_URL = "https://tas-dev.tacc.utexas.edu/api"
+_TAS_CLIENT_KEY = "key"
+_TAS_CLIENT_SECRET = "secret"
 
 # Redmine Tracker Authentication.
-_RT_HOST = 'https://consult.tacc.utexas.edu/REST/1.0'
-_RT_UN = 'username'
-_RT_PW = 'password'
+_RT_HOST = "https://consult.tacc.utexas.edu/REST/1.0"
+_RT_UN = "username"
+_RT_PW = "password"
 
 ########################
 # AGAVE SETTINGS
 ########################
 
 # Admin account
-_PORTAL_ADMIN_USERNAME = 'portal_admin'
+_PORTAL_ADMIN_USERNAME = "portal_admin"
 
 # Agave Tenant.
-_AGAVE_TENANT_ID = 'tenant_name'
-_AGAVE_TENANT_BASEURL = 'https://agave.mytenant.org'
+_AGAVE_TENANT_ID = "tenant_name"
+_AGAVE_TENANT_BASEURL = "https://agave.mytenant.org"
 
 # Agave Client Configuration
-_AGAVE_CLIENT_KEY = 'TH1$_!$-MY=K3Y!~'
-_AGAVE_CLIENT_SECRET = 'TH1$_!$-My=S3cr3t!~'
-_AGAVE_SUPER_TOKEN = 'S0m3T0k3n_tHaT-N3v3r=3xp1R35'
+_AGAVE_CLIENT_KEY = "TH1$_!$-MY=K3Y!~"
+_AGAVE_CLIENT_SECRET = "TH1$_!$-My=S3cr3t!~"
+_AGAVE_SUPER_TOKEN = "S0m3T0k3n_tHaT-N3v3r=3xp1R35"
 
 ########################
 # RABBITMQ SETTINGS
 ########################
 
-_BROKER_URL_USERNAME = 'portal_rabbitmq'
-_BROKER_URL_PWD = 'dev'
-_BROKER_URL_HOST = 'portal_rabbitmq'
-_BROKER_URL_PORT = '5672'
-_BROKER_URL_VHOST = 'portal_rabbitmq'
+_BROKER_URL_USERNAME = "portal_rabbitmq"
+_BROKER_URL_PWD = "dev"
+_BROKER_URL_HOST = "portal_rabbitmq"
+_BROKER_URL_PORT = "5672"
+_BROKER_URL_VHOST = "portal_rabbitmq"
 
 ########################
 # ELASTICSEARCH SETTINGS
 ########################
 
-_ES_HOSTS = 'portal_elasticsearch:9200'
-_ES_AUTH = 'username:password'
-_ES_INDEX_PREFIX = 'cep-dev-{}'
+_ES_HOSTS = "portal_elasticsearch:9200"
+_ES_AUTH = "username:password"
+_ES_INDEX_PREFIX = "cep-dev-{}"
 
 ########################
 # CELERY SETTINGS
 ########################
 
-_RESULT_BACKEND_HOST = 'portal_redis'
-_RESULT_BACKEND_PORT = '6379'
-_RESULT_BACKEND_DB = '0'
+_RESULT_BACKEND_HOST = "portal_redis"
+_RESULT_BACKEND_PORT = "6379"
+_RESULT_BACKEND_DB = "0"
 
 #######################
 # PROJECTS SETTINGS
 #######################
 
-_PORTAL_PROJECTS_PRIVATE_KEY = ''
-_PORTAL_PROJECTS_PUBLIC_KEY = ''
+_PORTAL_PROJECTS_PRIVATE_KEY = ""
+_PORTAL_PROJECTS_PUBLIC_KEY = ""
 
 ########################
 # EXTERNAL DATA RESOURCES SETTINGS
@@ -97,6 +97,6 @@ _EXTERNAL_RESOURCE_SECRETS = {
         "client_secret": "S3CR3T_K3Y",
         "client_id": "XXXXXXX.apps.googleusercontent.com",
         "name": "Google Drive",
-        "directory": "external-resources"
+        "directory": "external-resources",
     }
 }
