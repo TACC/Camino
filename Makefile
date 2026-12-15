@@ -1,5 +1,8 @@
 #!make
 ENV_FILE ?= ./.env
+ifeq ($(wildcard $(ENV_FILE)),)
+$(error $(ENV_FILE) not found. Copy conf/camino/sample.env to .env and edit it)
+endif
 include $(ENV_FILE)
 
 # CAMINO_HOME defaults to the path to this Makefile
@@ -26,7 +29,7 @@ endif
 
 DOCKER_COMPOSE := ${COMPOSE_COMMAND} ${BASE_COMPOSE} ${COMPOSE} --env-file=$(shell pwd)/$(ENV_FILE)
 
-# This command uses an Alpine linux image to run a script to add a post-renew hook to letsencrypt 
+# This command uses an Alpine linux image to run a script to add a post-renew hook to letsencrypt
 PLACE_RENEWAL_HOOK := docker run -e DOCKER_COMPOSE="${DOCKER_COMPOSE}" -v /etc/letsencrypt:/etc/letsencrypt -v ${CAMINO_HOME}/conf/scripts/post-renew.sh:/opt/post-renew.sh alpine:3 /bin/sh -c "chmod +x /opt/post-renew.sh && /opt/post-renew.sh"
 
 .PHONY: deploy-docs
@@ -83,7 +86,7 @@ endif
 
 .PHONY: migrate
 migrate:
-	$(DOCKER_COMPOSE) exec $(service) python3 manage.py migrate
+	$(DOCKER_COMPOSE) exec -e "DJANGO_DB_PORT=5432" $(service) python3 manage.py migrate
 
 .PHONY: place-renewal-hook
 place-renewal-hook:
