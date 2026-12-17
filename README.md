@@ -14,7 +14,7 @@ Setup:
 Clone the Camino repo to the path `/opt/portal`
 
 At the root of the cloned project create the env file `.env` and add the environment variables
-that indicate which docker-compose files should be used. With the env file set, Make will 
+that indicate which docker-compose files should be used. With the env file set, Make will
 load the environment variables and pass them to the compose file.
 
 The .env file can be used to [populate values in the compose file](https://docs.docker.com/compose/environment-variables/)
@@ -39,7 +39,6 @@ compose files by creating overrides files in `conf/camino/`
 
 1. Create file `docker-compose.nginx.overrides.yml` In `conf/camino` and paste in:
 ```
-version: "3.8"
 services:
   nginx:
     image: nginx:stable
@@ -49,7 +48,7 @@ services:
 4. Note that the nginx image with tag `stable` is being pulled down
 5. Navigating to `localhost` now displays the default page for the new image
 
-To facilitate continuous integration without updating the Camino repo, 
+To facilitate continuous integration without updating the Camino repo,
 a service in a compose file can be tagged with `:latest`. New images built and published with the tag `:latest` can then be deployed without requiring updates to Camino.
 
 
@@ -64,15 +63,37 @@ A Makefile is included to facilitate manual deployment.
 Steps for manually deploying service:
 
 1. Update the Camino compose file with image reference as needed
-2. Switch to user portal with `sudo su - portal` 
+2. Switch to user portal with `sudo su - portal`
 3. Navigate to the Camino repo `cd /opt/portal/camino/`
-4. Run the appropriate `make` command 
+4. Run the appropriate `make` command
     *cms: `make deploy-cms`
     *core portal: `make deploy-core`
     *user guide: `make deploy-docs`
     *all services: : `make deploy-all`
 
 
+### Configuration reference
+
+Set these in `.env` (see `conf/camino/sample.env`):
+
+| Variable | Purpose |
+|---|---|
+| `BASE_COMPOSE_FILE` | Base compose file in `conf/compose/` (used by SAD CMS deployments) |
+| `COMPOSE_FILE` | Override file(s) in `conf/camino/` |
+| `POST_DEPLOY_SCRIPT` | Script (path relative to `conf/camino/`) run after `make deploy-service` / `deploy-all`; receives the service name; see `conf/scripts/post-deploy.sh` |
+| `NGINX_SERVER_NAME` | Host name nginx serves and redirects to |
+| `NGINX_STATUS_BIND` | Host interface for the nginx status port 8081 (default `127.0.0.1`) |
+| `ZABBIX_SERVER_IP` | Extra address allowed to read the nginx status page (default `127.0.0.1`) |
 
 
-_por necesidad o aventura, todo descubrimiento nace con el inicio de un viaje sin fin, el camino hacia la frontera_
+#### Monitoring nginx with Zabbix
+
+nginx serves `stub_status` at `http://<host>:8081/basic_status`, restricted by `allow`/`deny`
+(`conf/nginx/templates/status.server.conf.template`). It allows `127.0.0.1`, Docker bridge networks (`172.16.0.0/12`) and `$ZABBIX_SERVER_IP`.
+
+- `NGINX_STATUS_BIND`: host interface for port 8081. Default `127.0.0.1`. Use `0.0.0.0` only for an external Zabbix
+  server, and then open firewall port 8081 to its IP
+
+Preferred setup is Zabbix agent on the VM with the *Nginx by Zabbix agent* template and the macros
+`{$NGINX.STUB_STATUS.HOST}=127.0.0.1`, `{$NGINX.STUB_STATUS.PORT}=8081`, `{$NGINX.STUB_STATUS.PATH}=basic_status`
+(or *Nginx by HTTP* if the Zabbix server polls directly). Verify with `curl http://127.0.0.1:8081/basic_status`.

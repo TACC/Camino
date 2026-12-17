@@ -1,4 +1,3 @@
-version: "3.8"
 services:
   rabbitmq:
     image: rabbitmq:4.4-management
@@ -6,6 +5,7 @@ services:
       - portal_rabbitmq_data:/var/lib/rabbitmq/mnesia/rabbit@portal_rabbitmq
     env_file: ${CAMINO_HOME}/conf/rabbitmq/rabbitmq.env
     container_name: portal_rabbitmq
+    hostname: portal_rabbitmq
     logging:
       driver: syslog
       options:

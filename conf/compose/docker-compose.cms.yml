@@ -1,4 +1,3 @@
-version: "3.8"
 services:
   cms:
     image: ${CMS_IMAGE}:${CMS_TAG}
@@ -10,6 +9,8 @@ services:
       - ${CAMINO_HOME}/conf/uwsgi/uwsgi_params:/etc/nginx/uwsgi_params
       - /var/www/portal/cms/static:/code/static
       - /var/www/portal/cms/media:/code/media
+    ports:
+      - 127.0.0.1:1718:1718
     command: ["uwsgi", "--ini", "uwsgi.ini"]
     container_name: portal_cms
     logging:

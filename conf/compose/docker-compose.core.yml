@@ -1,4 +1,3 @@
-version: "3.8"
 services:
   core:
     image: ${PORTAL_IMAGE}:${PORTAL_TAG}
@@ -9,6 +8,8 @@ services:
       - ${CAMINO_HOME}/conf/uwsgi/uwsgi_params:/etc/nginx/uwsgi_params
       - /var/www/portal/portal/media:/srv/www/portal/server/media
       - /var/www/portal/portal/static:/srv/www/portal/server/static
+    ports:
+      - 127.0.0.1:1717:1717
     stdin_open: true
     tty: true
     command: uwsgi --ini /srv/www/portal/server/conf/uwsgi/uwsgi_core.ini
