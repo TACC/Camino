@@ -1,8 +1,5 @@
 #!make
 ENV_FILE ?= ./.env
-ifeq ($(wildcard $(ENV_FILE)),)
-$(error $(ENV_FILE) not found. Copy conf/camino/sample.env to .env and edit it)
-endif
 include $(ENV_FILE)
 
 # CAMINO_HOME defaults to the path to this Makefile
@@ -86,7 +83,7 @@ endif
 
 .PHONY: migrate
 migrate:
-	$(DOCKER_COMPOSE) exec -e "DJANGO_DB_PORT=5432" $(service) python3 manage.py migrate
+	$(DOCKER_COMPOSE) exec $(service) python3 manage.py migrate
 
 .PHONY: place-renewal-hook
 place-renewal-hook:

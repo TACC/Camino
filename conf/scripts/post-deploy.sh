@@ -4,7 +4,7 @@ service=$1
 if [[ -n "$(docker ps -q -f name=^/portal_django$)" && ("$service" == *"core"* || "$service" == "all") ]]; then
   echo "Running post-deploy script for portal_django..."
 
-  docker exec -e "DJANGO_DB_PORT=5432" portal_django python3 manage.py migrate
+  docker exec portal_django python3 manage.py migrate
   docker exec portal_django python3 manage.py collectstatic --noinput --clear
 
   # Delete all expired sessions
